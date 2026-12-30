@@ -25,8 +25,8 @@ fn default_official_relay_track() -> String {
 }
 
 pub const CLOUD_DEFAULT_HTTP_PORT: u16 = 17680;
-pub const DEFAULT_OFFICIAL_CLOUD_URL: &str = "https://api.kukuvm.com";
-pub const DEFAULT_REMOTE_CONTROL_CENTER_URL: &str = "https://control-remote.kukuvm.com";
+pub const DEFAULT_OFFICIAL_CLOUD_URL: &str = "https://sync.666889.xyz";
+pub const DEFAULT_REMOTE_CONTROL_CENTER_URL: &str = "https://sync.666889.xyz";
 pub const DEFAULT_VM_CONTROL_CENTER_URL: &str = "https://control.kukuvm.com";
 
 /// Neutral HTTP response header carrying the cloud-observed ISO 3166-1 alpha-2 client
