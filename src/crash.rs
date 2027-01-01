@@ -1,4 +1,4 @@
-//! Privacy-first Crash Watchdog & Anonymous Crash Telemetry Contracts (`api.kukuvm.com`).
+//! Privacy-first Crash Watchdog & Anonymous Crash Telemetry Contracts (self-hosted control plane).
 //!
 //! Covers both `KuKuVM` (`kukuvm`) and `KuKu Remote` (`kuku-remote`):
 //! 1. **In-Process Hooks**: Rust `std::panic::set_hook`, POSIX `sigaction` (`SIGSEGV`/`SIGBUS`/
@@ -8,7 +8,7 @@
 //!    process termination (`WaitForSingleObject` + `GetExitCodeProcess` on Windows, `kill(pid, 0)`
 //!    on Unix). If the parent exits without calling [`mark_clean_process_exit`], synthesizes a
 //!    scrubbed [`LocalCrashPendingReport`] and spawns `--crash-dialog <report_path>` immediately.
-//! 3. **Zero-PII Anonymous Upload (`POST https://api.kukuvm.com/v1/public/crash-reports`)**:
+//! 3. **Zero-PII Anonymous Upload (`POST https://sync.666889.xyz/v1/public/crash-reports`)**:
 //!    Automatically scrubs local usernames, home paths, IPv4s, emails, and tokens, and enforces
 //!    explicit opt-in (`consented_fields`) for optional `environment`, `breadcrumbs`, and `user_note`.
 
@@ -21,8 +21,8 @@ use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-/// Dedicated anonymous crash telemetry ingest domain requested by operations spec.
-pub const DEFAULT_CRASH_REPORT_API_ORIGIN: &str = "https://api.kukuvm.com";
+/// Anonymous crash telemetry ingest origin (self-hosted control plane).
+pub const DEFAULT_CRASH_REPORT_API_ORIGIN: &str = "https://sync.666889.xyz";
 pub const CRASH_REPORT_API_PATH: &str = "/v1/public/crash-reports";
 
 const MAX_BREADCRUMBS: usize = 20;
@@ -71,7 +71,7 @@ pub struct LocalCrashPendingReport {
     pub pending_file_path: Option<String>,
 }
 
-/// Anonymous crash payload uploaded to `POST https://api.kukuvm.com/v1/public/crash-reports`.
+/// Anonymous crash payload uploaded to `POST https://sync.666889.xyz/v1/public/crash-reports`.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AnonymousCrashReportRequest {
     pub product: String,
